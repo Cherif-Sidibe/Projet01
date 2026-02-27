@@ -17,3 +17,6 @@ class Data:
         {"id": 3, "title": "Réseaux", "teacher_id": 2, "student_ids": [1, 3]},
     ]
 
+    next_student_id = 4
+    next_teacher_id = 4
+    next_course_id = 4
