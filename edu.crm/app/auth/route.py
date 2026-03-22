@@ -70,4 +70,4 @@ def logout():
 @auth_bp.route('/')
 @login_required
 def accueil():
-    return render_template('acceuil.html', user=session['user'])
+    return render_template('accueil.html', user=session['user'])

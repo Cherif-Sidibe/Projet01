@@ -1,5 +1,5 @@
 from flask import  Blueprint,render_template, request, redirect, url_for, flash
-from services import course_service, teacher_service, student_service
+from app.services import course_service, teacher_service, student_service
 
 courses_bp = Blueprint('courses', __name__, url_prefix='/courses')
 

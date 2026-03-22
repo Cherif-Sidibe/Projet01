@@ -23,3 +23,9 @@ class TeacherService:
                 self.data.teachers.remove(teacher)
                 return True
         return False
+    
+    def get_teacher_by_id(self, teacher_id):
+        for teacher in self.data.teachers:
+            if teacher['id'] == teacher_id:
+                return teacher
+        return None

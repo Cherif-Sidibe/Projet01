@@ -1,9 +1,9 @@
-from app.data import Data 
+from app.data.Data import Data 
 def get_all_students():
     return Data.students
 
 def add_student(name , email):
-    new_student = { "id" :Data.next_student_id , "Name" : name , "email" : email }
+    new_student = { "id" :Data.next_student_id , "name" : name , "email" : email }
     Data.students.append(new_student)
     Data.next_student_id += 1
     return new_student
