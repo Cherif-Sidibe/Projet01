@@ -2,7 +2,6 @@ from flask import Flask
 
 def create_app():
     app = Flask(__name__, template_folder='app/templates')
-    app.secret_key = 'edu_crm_secret_key'
 
     from app.teachers.route import teachers_bp
     from app.students.route import students_bp
