@@ -1,5 +1,5 @@
 from app.data.Data import Data 
-def get_all_students():
+def list_students():
     return Data.students
 
 def add_student(name , email):

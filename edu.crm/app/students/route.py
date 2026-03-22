@@ -1,11 +1,11 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash
-from app.services.student_service import get_all_students, add_student, delete_student
+from app.services.student_service import list_students, add_student, delete_student
 
 students_bp = Blueprint('students', __name__, url_prefix='/students')
 
 @students_bp.route('/')
 def index():
-    return render_template('students/list.html', students=get_all_students())
+    return render_template('students/list.html', students=list_students())
 
 @students_bp.route('/add', methods=['GET', 'POST'])
 def add():

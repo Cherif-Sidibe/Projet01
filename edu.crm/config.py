@@ -1,1 +1,0 @@
-SECRET_KEY = 'ma_cle_secrete_tres_importante'
