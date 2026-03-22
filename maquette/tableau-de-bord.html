@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edu.CRM - Tableau de bord</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="header"><div class="brand"><span>📘</span>Edu.CRM</div></div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo"><span>🏫</span><div><h1>CRM éducatif</h1><p>Gestion scolaire</p></div></div>
+      <nav>
+        <a href="tableau-de-bord.html" class="active">Tableau de bord</a>
+        <a href="etudiants.html">Étudiants</a>
+        <a href="enseignants.html">Enseignants</a>
+        <a href="cours.html">Cours</a>
+      </nav>
+      <div class="profile">
+        <div><strong>Admin</strong></div>
+        <div class="info">admin@educrm.com</div>
+        <div style="margin-top:8px;"><a href="connexion.html" class="btn secondary">Déconnexion</a></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="page-title"><div><h2>Tableau de bord</h2><small>Vue d'ensemble de votre établissement</small></div><button class="btn">+ Ajouter</button></section>
+
+      <div style="display:grid;gap:0.9rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:1rem;">
+        <div class="card"><h3>Étudiants</h3><p style="font-size:2rem;font-weight:700;">12</p><small>Total enregistré</small></div>
+        <div class="card"><h3>Enseignants</h3><p style="font-size:2rem;font-weight:700;">7</p><small>Total enregistré</small></div>
+        <div class="card"><h3>Cours</h3><p style="font-size:2rem;font-weight:700;">7</p><small>Total enregistré</small></div>
+      </div>
+
+      <div style="display:grid;gap:0.95rem;grid-template-columns:1fr 1fr;">
+        <div class="card">
+          <h3>Derniers étudiants</h3>
+          <div class="scard"><strong>Fatou Ndiaye</strong><small>fatou@edu.fr</small></div>
+          <div class="scard"><strong>Omar Sow</strong><small>omar@edu.fr</small></div>
+          <div class="scard"><strong>Léa Martin</strong><small>lea@edu.fr</small></div>
+        </div>
+        <div class="card">
+          <h3>Cours récents</h3>
+          <div class="scard"><strong>Algèbre linéaire</strong><small>Dr Koné - 3 élèves</small></div>
+          <div class="scard"><strong>Python Avancé</strong><small>Mme Dupont - 3 élèves</small></div>
+          <div class="scard"><strong>Mécanique Quantique</strong><small>M. Traoré - 2 élèves</small></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">© 2026 Edu.CRM — Gestion scolaire</footer>
+</body>
+</html>
