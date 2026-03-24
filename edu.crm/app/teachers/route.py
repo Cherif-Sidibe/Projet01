@@ -1,13 +1,30 @@
 from flask import Blueprint, render_template, request, redirect, url_for
-from app.services.teacher_service import list_teachers, add_teacher, delete_teacher
+from app.services.teacher_service import list_teachers, list_teachers_paginated, add_teacher, delete_teacher
 
 teachers_bp = Blueprint('teachers', __name__, url_prefix='/teachers')
 
 @teachers_bp.route('/')
 def index():
-    teachers = list_teachers()
+    try:
+        page = int(request.args.get('page', 1))
+    except (TypeError, ValueError):
+        page = 1
+    try:
+        per_page = int(request.args.get('per_page', 5))
+    except (TypeError, ValueError):
+        per_page = 5
+
+    teachers_page, total = list_teachers_paginated(page=page, per_page=per_page)
+    pages = 1
+    if per_page > 0:
+        pages = (total + per_page - 1) // per_page
+
     return render_template('teachers/list.html',
-                           teachers=teachers,
+                           teachers=teachers_page,
+                           total=total,
+                           page=page,
+                           per_page=per_page,
+                           pages=pages,
                            active_page='teachers',
                            page_title='Enseignants')
 
