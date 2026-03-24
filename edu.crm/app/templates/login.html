@@ -1,48 +1,38 @@
-{% extends 'base.html' %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edu.CRM - Connexion</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
 
-{% block content %}
+  {% include 'partials/header.html' %}
 
-<h2 style="margin-bottom: 25px; color: #2c3e50;"> Connexion</h2>
+  <main class="login-container">
+    <section class="login-card">
+      <h1>Edu.CRM</h1>
+      <p class="subtitle">Connectez-vous pour continuer</p>
 
-<form method="POST" action="{{ url_for('auth.login') }}">
+      {% if error %}
+        <p style="color:var(--danger);margin-bottom:0.5rem;">{{ error }}</p>
+      {% endif %}
 
-    <div style="margin-bottom: 15px;">
-        <label style="display:block; margin-bottom:5px; font-weight:bold;">
-            Nom d'utilisateur
-        </label>
-        <input
-            type="text"
-            name="username"
-            placeholder="Entrez votre nom d'utilisateur"
-            required
-            style="width:100%; padding:10px; border:1px solid #ccc; border-radius:5px; font-size:15px;"
-        >
-    </div>
+      <form method="POST" action="{{ url_for('auth.login') }}">
+        <label for="username">Identifiant</label>
+        <input id="username" type="text" name="username" placeholder="admin" required />
 
-    <div style="margin-bottom: 20px;">
-        <label style="display:block; margin-bottom:5px; font-weight:bold;">
-            Mot de passe
-        </label>
-        <input
-            type="password"
-            name="password"
-            placeholder="Entrez votre mot de passe"
-            required
-            style="width:100%; padding:10px; border:1px solid #ccc; border-radius:5px; font-size:15px;"
-        >
-    </div>
+        <label for="password">Mot de passe</label>
+        <input id="password" type="password" name="password" placeholder="••••••••" required />
 
-    <button
-        type="submit"
-        style="background-color:#2c3e50; color:white; padding:10px 25px; border:none; border-radius:5px; font-size:16px; cursor:pointer;"
-    >
-        Se connecter
-    </button>
+        <button type="submit" class="btn">Se connecter</button>
+        <p class="hint">Comptes : admin / 1234 &nbsp;|&nbsp; prof / abcd</p>
+      </form>
+    </section>
+  </main>
 
-</form>
+  {% include 'partials/footer.html' %}
 
-<p style="margin-top: 20px; color: #888; font-size: 13px;">
-     Comptes de test : <strong>admin / 1234</strong> ou <strong>prof / abcd</strong>
-</p>
-
-{% endblock %}
+</body>
+</html>

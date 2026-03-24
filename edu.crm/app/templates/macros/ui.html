@@ -1,0 +1,25 @@
+{% macro badge(text) %}
+  <span class="badge">{{ text }}</span>
+{% endmacro %}
+
+{% macro delete_btn(action_url) %}
+  <form method="POST" action="{{ action_url }}" style="display:inline;">
+    <button type="submit" class="delete" title="Supprimer"
+      onclick="return confirm('Confirmer la suppression ?')">🗑</button>
+  </form>
+{% endmacro %}
+
+{% macro scard(title, subtitle) %}
+  <div class="scard">
+    <strong>{{ title }}</strong>
+    <small>{{ subtitle }}</small>
+  </div>
+{% endmacro %}
+
+{% macro stat_card(label, value, note) %}
+  <div class="card">
+    <h3>{{ label }}</h3>
+    <p style="font-size:2rem;font-weight:700;">{{ value }}</p>
+    <small>{{ note }}</small>
+  </div>
+{% endmacro %}

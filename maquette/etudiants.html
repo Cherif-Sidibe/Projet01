@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edu.CRM - Étudiants</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="header"><div class="brand"><span>📘</span>Edu.CRM</div></div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo"><span>🏫</span><div><h1>CRM éducatif</h1><p>Gestion scolaire</p></div></div>
+      <nav>
+        <a href="tableau-de-bord.html">Tableau de bord</a>
+        <a href="etudiants.html" class="active">Étudiants</a>
+        <a href="enseignants.html">Enseignants</a>
+        <a href="cours.html">Cours</a>
+      </nav>
+      <div class="profile"><div><strong>Admin</strong></div><div class="info">admin@educrm.com</div><div style="margin-top:8px;"><a href="connexion.html" class="btn secondary">Déconnexion</a></div></div>
+    </aside>
+
+    <main class="main">
+      <section class="page-title"><div><h2>Étudiants</h2><small>12 étudiants</small></div><button class="btn">+ Ajouter</button></section>
+
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="form-row">
+          <input placeholder="Nom" />
+          <input placeholder="Email" />
+          <button class="btn">Enregistrer</button>
+        </div>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr><th>ID</th><th>Nom</th><th>Email</th><th>Matières / Cours</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Amina Diallo</td><td>amina.diallo@edu.com</td><td><span class="badge">Algèbre Linéaire</span><span class="badge">Programmation Python</span><span class="badge">Anglais Avancé</span></td><td><span class="delete">🗑</span></td></tr>
+          <tr><td>2</td><td>Moussa Traoré</td><td>moussa.traore@edu.com</td><td><span class="badge">Algèbre Linéaire</span><span class="badge">Mécanique Quantique</span><span class="badge">Anglais Avancé</span></td><td><span class="delete">🗑</span></td></tr>
+          <tr><td>3</td><td>Fatou Keita</td><td>fatou.keita@edu.com</td><td><span class="badge">Algèbre Linéaire</span><span class="badge">Mécanique Quantique</span><span class="badge">Chimie Organique</span></td><td><span class="delete">🗑</span></td></tr>
+          <tr><td>4</td><td>Ibrahim Coulibaly</td><td>ibrahim.c@edu.com</td><td><span class="badge">Programmation Python</span><span class="badge">Anglais Avancé</span></td><td><span class="delete">🗑</span></td></tr>
+          <tr><td>5</td><td>Aïcha Bah</td><td>aicha.bah@edu.com</td><td><span class="badge">Programmation Python</span><span class="badge">Chimie Organique</span><span class="badge">Biologie Cellulaire</span></td><td><span class="delete">🗑</span></td></tr>
+          <tr><td>6</td><td>Oumar Sangaré</td><td>oumar.sangare@edu.com</td><td><span class="badge">Algèbre Linéaire</span><span class="badge">Mécanique Quantique</span><span class="badge">Biologie Cellulaire</span></td><td><span class="delete">🗑</span></td></tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+
+  <footer class="footer">© 2026 Edu.CRM — Gestion scolaire</footer>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% from 'macros/ui.html' import badge, delete_btn %}
+
+{% block content %}
+<section class="page-title">
+  <div>
+    <h2>Cours</h2>
+    <small>{{ courses|length }} cours enregistré(s)</small>
+  </div>
+</section>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for msg in messages %}
+      <p style="color:var(--primary);margin-bottom:0.5rem;">{{ msg }}</p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="card" style="margin-bottom:1rem;">
+  <form method="POST" action="{{ url_for('courses.create_course') }}">
+    <div class="form-row">
+      <input type="text" name="title" placeholder="Titre du cours" required />
+      <select name="teacher_id" required>
+        <option value="" disabled selected>Choisir un enseignant</option>
+        {% for t in teachers %}
+          <option value="{{ t.id }}">{{ t.name }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="btn">Enregistrer</button>
+    </div>
+  </form>
+</div>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Identifiant</th>
+      <th>Cours</th>
+      <th>Enseignant</th>
+      <th>Étudiants</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in courses %}
+    <tr>
+      <td>#{{ c.id }}</td>
+      <td>{{ c.title }}</td>
+      <td>{{ teachers_dict[c.teacher_id].name if c.teacher_id in teachers_dict else '—' }}</td>
+      <td>
+        {% for sid in c.student_ids %}
+          {{ badge(students_dict[sid].name if sid in students_dict else sid) }}
+        {% else %}
+          <span style="color:var(--muted)">Aucun</span>
+        {% endfor %}
+      </td>
+      <td>{{ delete_btn(url_for('courses.delete_course', course_id=c.id)) }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" style="text-align:center;color:var(--muted);">Aucun cours enregistré.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

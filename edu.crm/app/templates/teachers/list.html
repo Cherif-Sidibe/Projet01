@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% from 'macros/ui.html' import badge, delete_btn %}
+
+{% block content %}
+<section class="page-title">
+  <div>
+    <h2>Enseignants</h2>
+    <small>{{ teachers|length }} enseignant(s)</small>
+  </div>
+</section>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for msg in messages %}
+      <p style="color:var(--primary);margin-bottom:0.5rem;">{{ msg }}</p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="card" style="margin-bottom:1rem;">
+  <form method="POST" action="{{ url_for('teachers.add') }}">
+    <div class="form-row">
+      <input type="text" name="name" placeholder="Nom" required />
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="text" name="speciality" placeholder="Spécialité" required />
+      <button type="submit" class="btn">Enregistrer</button>
+    </div>
+  </form>
+</div>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Email</th>
+      <th>Spécialité</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for t in teachers %}
+    <tr>
+      <td>{{ t.name }}</td>
+      <td>{{ t.email }}</td>
+      <td>{{ badge(t.speciality) }}</td>
+      <td>{{ delete_btn(url_for('teachers.delete', teacher_id=t.id)) }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" style="text-align:center;color:var(--muted);">Aucun enseignant enregistré.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

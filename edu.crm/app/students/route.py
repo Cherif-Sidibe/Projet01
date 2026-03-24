@@ -5,7 +5,10 @@ students_bp = Blueprint('students', __name__, url_prefix='/students')
 
 @students_bp.route('/')
 def index():
-    return render_template('students/list.html', students=list_students())
+    return render_template('students/list.html',
+                           students=list_students(),
+                           active_page='students',
+                           page_title='Étudiants')
 
 @students_bp.route('/add', methods=['GET', 'POST'])
 def add():
@@ -16,7 +19,7 @@ def add():
             add_student(name, email)
             flash("Étudiant ajouté avec succès !")
             return redirect(url_for('students.index'))
-    return render_template('students/add.html')
+    return redirect(url_for('students.index'))
 
 @students_bp.route('/delete/<int:id>', methods=['POST'])
 def delete(id):

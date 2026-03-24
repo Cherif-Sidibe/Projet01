@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edu.CRM - Enseignants</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="header"><div class="brand"><span>📘</span>Edu.CRM</div></div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo"><span>🏫</span><div><h1>CRM éducatif</h1><p>Gestion scolaire</p></div></div>
+      <nav>
+        <a href="tableau-de-bord.html">Tableau de bord</a>
+        <a href="etudiants.html">Étudiants</a>
+        <a href="enseignants.html" class="active">Enseignants</a>
+        <a href="cours.html">Cours</a>
+      </nav>
+      <div class="profile"><div><strong>Admin</strong></div><div class="info">admin@educrm.com</div><div style="margin-top:8px;"><a href="connexion.html" class="btn secondary">Déconnexion</a></div></div>
+    </aside>
+
+    <main class="main">
+      <section class="page-title"><div><h2>Enseignants</h2><small>7 enseignants</small></div><button class="btn">+ Ajouter</button></section>
+
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="form-row">
+          <input placeholder="Nom" />
+          <input placeholder="Email" />
+          <input placeholder="Spécialité" />
+          <button class="btn">Enregistrer</button>
+        </div>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr><th>Nom</th><th>Email</th><th>Spécialité</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Dr. Oumar Sy</td><td>oumar.sy@edu.com</td><td><span class="badge">Mathématiques</span></td><td><span class="delete">🗑</span></td></tr>
+          <tr><td>Mme. Mariame Koné</td><td>mariame.kone@edu.com</td><td><span class="badge">Informatique</span></td><td><span class="delete">🗑</span></td></tr>
+          <tr><td>Prof. Abdoulaye Diop</td><td>abdoulaye.d@edu.com</td><td><span class="badge">Physique</span></td><td><span class="delete">🗑</span></td></tr>
+          <tr><td>Dr. Aminata Cissé</td><td>aminata.cisse@edu.com</td><td><span class="badge">Chimie</span></td><td><span class="delete">🗑</span></td></tr>
+          <tr><td>M. Bakary Dembélé</td><td>bakary.d@edu.com</td><td><span class="badge">Anglais</span></td><td><span class="delete">🗑</span></td></tr>
+          <tr><td>Mme. Rokia Traoré</td><td>rokia.t@edu.com</td><td><span class="badge">Français</span></td><td><span class="delete">🗑</span></td></tr>
+          <tr><td>Prof. Cheick Sidibé</td><td>cheick.s@edu.com</td><td><span class="badge">Biologie</span></td><td><span class="delete">🗑</span></td></tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+
+  <footer class="footer">© 2026 Edu.CRM — Gestion scolaire</footer>
+</body>
+</html>

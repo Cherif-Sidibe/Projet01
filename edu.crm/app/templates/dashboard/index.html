@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% from 'macros/ui.html' import stat_card, scard %}
+
+{% block content %}
+<section class="page-title">
+  <div>
+    <h2>Tableau de bord</h2>
+    <small>Vue d'ensemble de votre établissement</small>
+  </div>
+</section>
+
+<div style="display:grid;gap:0.9rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:1rem;">
+  {{ stat_card('Étudiants', students|length, 'Total enregistré') }}
+  {{ stat_card('Enseignants', teachers|length, 'Total enregistré') }}
+  {{ stat_card('Cours', courses|length, 'Total enregistré') }}
+</div>
+
+<div style="display:grid;gap:0.95rem;grid-template-columns:1fr 1fr;">
+  <div class="card">
+    <h3>Derniers étudiants</h3>
+    {% for s in students[-3:] %}
+      {{ scard(s.name, s.email) }}
+    {% endfor %}
+  </div>
+  <div class="card">
+    <h3>Cours récents</h3>
+    {% for c in courses[-3:] %}
+      {{ scard(c.title, c.student_ids|length ~ ' étudiant(s)') }}
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

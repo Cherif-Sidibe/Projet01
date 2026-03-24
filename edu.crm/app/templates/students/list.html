@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% from 'macros/ui.html' import badge, delete_btn %}
+
+{% block content %}
+<section class="page-title">
+  <div>
+    <h2>Étudiants</h2>
+    <small>{{ students|length }} étudiant(s)</small>
+  </div>
+</section>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for msg in messages %}
+      <p style="color:var(--primary);margin-bottom:0.5rem;">{{ msg }}</p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="card" style="margin-bottom:1rem;">
+  <form method="POST" action="{{ url_for('students.add') }}">
+    <div class="form-row">
+      <input type="text" name="name" placeholder="Nom" required />
+      <input type="email" name="email" placeholder="Email" required />
+      <button type="submit" class="btn">Enregistrer</button>
+    </div>
+  </form>
+</div>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nom</th>
+      <th>Email</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for s in students %}
+    <tr>
+      <td>{{ s.id }}</td>
+      <td>{{ s.name }}</td>
+      <td>{{ s.email }}</td>
+      <td>{{ delete_btn(url_for('students.delete', id=s.id)) }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" style="text-align:center;color:var(--muted);">Aucun étudiant enregistré.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
