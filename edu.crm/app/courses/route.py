@@ -17,7 +17,9 @@ def list_courses():
     except (TypeError, ValueError):
         per_page = 5
 
-    courses, total = list_courses_paginated(page=page, per_page=per_page)
+    search = request.args.get('q', '').strip()
+
+    courses, total = list_courses_paginated(page=page, per_page=per_page, search=search)
     pages = 1
     if per_page > 0:
         pages = (total + per_page - 1) // per_page
@@ -32,6 +34,7 @@ def list_courses():
                            page=page,
                            per_page=per_page,
                            pages=pages,
+                           search=search,
                            teachers=teachers,
                            teachers_dict=teachers_dict,
                            students_dict=students_dict,
@@ -74,11 +77,29 @@ def assign_student(course_id):
         if not student:
             flash('Étudiant introuvable', 'danger')
         elif course_service.assign_student_to_course(course_id, student_id):
-            flash(f'Étudiant {student["name"]} assigné au cours', 'success')
+            flash(f'{student["name"]} inscrit au cours avec succès.', 'success')
         else:
-            flash('Étudiant déjà inscrit à ce cours', 'warning')
+            flash('Cet étudiant est déjà inscrit à ce cours.', 'warning')
         return redirect(url_for('courses.assign_student', course_id=course_id))
-    students = student_service.list_students()
+    search = request.args.get('q', '').strip()
+    all_students = student_service.list_students()
+    enrolled_ids = course.get('student_ids', [])
+    enrolled = [s for s in all_students if s['id'] in enrolled_ids]
+    if search:
+        enrolled = [s for s in enrolled if search.lower() in s['name'].lower()]
+    available = [s for s in all_students if s['id'] not in enrolled_ids]
     return render_template('courses/assign_student.html',
                            course=course,
-                           students=students)
+                           enrolled=enrolled,
+                           available=available,
+                           search=search,
+                           active_page='courses',
+                           page_title='Gestion du cours')
+
+@courses_bp.route('/<int:course_id>/remove-student/<int:student_id>', methods=['POST'])
+def remove_student(course_id, student_id):
+    student = student_service.get_student_by_id(student_id)
+    if course_service.remove_student_from_course(course_id, student_id):
+        name = student['name'] if student else student_id
+        flash(f'{name} désinscrit du cours.', 'info')
+    return redirect(url_for('courses.assign_student', course_id=course_id))

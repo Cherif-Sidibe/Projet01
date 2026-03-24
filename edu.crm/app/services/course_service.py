@@ -19,7 +19,7 @@ def list_courses():
     return COURSES
 
 
-def list_courses_paginated(page=1, per_page=5):
+def list_courses_paginated(page=1, per_page=5, search=''):
     try:
         page = int(page)
     except (TypeError, ValueError):
@@ -29,14 +29,19 @@ def list_courses_paginated(page=1, per_page=5):
     except (TypeError, ValueError):
         per_page = 5
 
-    total = len(COURSES)
+    if search:
+        filtered = [c for c in COURSES if search.lower() in c['title'].lower()]
+    else:
+        filtered = COURSES
+
+    total = len(filtered)
     if per_page < 1:
         per_page = 1
     if page < 1:
         page = 1
     start = (page - 1) * per_page
     end = start + per_page
-    items = COURSES[start:end]
+    items = filtered[start:end]
     return items, total
 
 def get_course_by_id(course_id):

@@ -13,10 +13,10 @@ def index():
         per_page = int(request.args.get('per_page', 3))
     except (TypeError, ValueError):
         per_page = 3
+    search = request.args.get('q', '').strip()
 
-    students_page, total = list_students_paginated(page=page, per_page=per_page)
+    students_page, total = list_students_paginated(page=page, per_page=per_page, search=search)
 
-    # compute total pages
     pages = 1
     if per_page > 0:
         pages = (total + per_page - 1) // per_page
@@ -28,6 +28,7 @@ def index():
         page=page,
         per_page=per_page,
         pages=pages,
+        search=search,
         active_page='students',
         page_title='Étudiants',
     )
@@ -39,14 +40,14 @@ def add():
         email = request.form.get('email')
         if name and email:
             add_student(name, email)
-            flash("Étudiant ajouté avec succès !")
+            flash("Étudiant ajouté avec succès !", "success")
             return redirect(url_for('students.index'))
     return redirect(url_for('students.index'))
 
 @students_bp.route('/delete/<int:id>', methods=['POST'])
 def delete(id):
     if delete_student(id):
-        flash("Étudiant supprimé avec succès !")
+        flash("Étudiant supprimé avec succès !", "info")
     else:
-        flash("Erreur lors de la suppression.")
+        flash("Erreur lors de la suppression.", "danger")
     return redirect(url_for('students.index'))

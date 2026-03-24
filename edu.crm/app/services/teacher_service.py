@@ -4,7 +4,7 @@ def list_teachers():
     return Data.teachers
 
 
-def list_teachers_paginated(page=1, per_page=5):
+def list_teachers_paginated(page=1, per_page=5, search=''):
     try:
         page = int(page)
     except (TypeError, ValueError):
@@ -14,14 +14,19 @@ def list_teachers_paginated(page=1, per_page=5):
     except (TypeError, ValueError):
         per_page = 5
 
-    total = len(Data.teachers)
+    if search:
+        filtered = [t for t in Data.teachers if search.lower() in t['name'].lower()]
+    else:
+        filtered = Data.teachers
+
+    total = len(filtered)
     if per_page < 1:
         per_page = 1
     if page < 1:
         page = 1
     start = (page - 1) * per_page
     end = start + per_page
-    items = Data.teachers[start:end]
+    items = filtered[start:end]
     return items, total
 
 def add_teacher( name, email, speciality):

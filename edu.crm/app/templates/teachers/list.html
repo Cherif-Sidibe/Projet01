@@ -9,17 +9,9 @@
   </div>
 </section>
 
-{% with messages = get_flashed_messages() %}
-  {% if messages %}
-    {% for msg in messages %}
-      <p style="color:var(--primary);margin-bottom:0.5rem;">{{ msg }}</p>
-    {% endfor %}
-  {% endif %}
-{% endwith %}
-
 <div class="card" style="margin-bottom:1rem;">
   <form method="POST" action="{{ url_for('teachers.add') }}">
-    <div class="form-row">
+    <div class="form-row form-row-4">
       <input type="text" name="name" placeholder="Nom" required />
       <input type="email" name="email" placeholder="Email" required />
       <input type="text" name="speciality" placeholder="Spécialité" required />
@@ -27,6 +19,14 @@
     </div>
   </form>
 </div>
+
+<form method="GET" action="{{ url_for('teachers.index') }}" class="search-bar" style="margin-bottom:0.75rem;">
+  <input type="text" name="q" value="{{ search or '' }}" placeholder="Rechercher par nom…" />
+  <button type="submit" class="btn">Rechercher</button>
+  {% if search %}
+    <a href="{{ url_for('teachers.index') }}" class="btn secondary">✕</a>
+  {% endif %}
+</form>
 
 <table class="table">
   <thead>
@@ -54,7 +54,7 @@
 <nav style="display:flex;justify-content:center;margin-top:1rem;">
   <ul class="pagination">
     {% if page > 1 %}
-      <li><a href="?page={{ page-1 }}&per_page={{ per_page }}">&laquo; Précédent</a></li>
+      <li><a href="?page={{ page-1 }}&per_page={{ per_page }}&q={{ search }}">&laquo; Précédent</a></li>
     {% else %}
       <li class="disabled"><span>&laquo; Précédent</span></li>
     {% endif %}
@@ -62,11 +62,11 @@
       {% if p == page %}
         <li class="active"><span>{{ p }}</span></li>
       {% else %}
-        <li><a href="?page={{ p }}&per_page={{ per_page }}">{{ p }}</a></li>
+        <li><a href="?page={{ p }}&per_page={{ per_page }}&q={{ search }}">{{ p }}</a></li>
       {% endif %}
     {% endfor %}
     {% if page < pages %}
-      <li><a href="?page={{ page+1 }}&per_page={{ per_page }}">Suivant &raquo;</a></li>
+      <li><a href="?page={{ page+1 }}&per_page={{ per_page }}&q={{ search }}">Suivant &raquo;</a></li>
     {% else %}
       <li class="disabled"><span>Suivant &raquo;</span></li>
     {% endif %}

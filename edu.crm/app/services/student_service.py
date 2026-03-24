@@ -13,11 +13,7 @@ def list_students(page=None, per_page=None):
     return items, total
 
 
-def list_students_paginated(page=1, per_page=5):
-    """Return (items, total) always. Non-destructive helper used by routes that
-    must enforce pagination while leaving the original `list_students` API
-    intact for callers that expect the full list.
-    """
+def list_students_paginated(page=1, per_page=5, search=''):
     try:
         page = int(page)
     except (TypeError, ValueError):
@@ -27,14 +23,19 @@ def list_students_paginated(page=1, per_page=5):
     except (TypeError, ValueError):
         per_page = 5
 
-    total = len(Data.students)
+    if search:
+        filtered = [s for s in Data.students if search.lower() in s['name'].lower()]
+    else:
+        filtered = Data.students
+
+    total = len(filtered)
     if per_page < 1:
         per_page = 1
     if page < 1:
         page = 1
     start = (page - 1) * per_page
     end = start + per_page
-    items = Data.students[start:end]
+    items = filtered[start:end]
     return items, total
 
 def add_student(name , email):
