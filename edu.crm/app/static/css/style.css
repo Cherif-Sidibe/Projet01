@@ -60,6 +60,11 @@ textarea {
   flex-direction: column;
   gap: 1rem;
   color: #d9e6f3;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  flex-shrink: 0;
 }
 .sidebar .logo {
   display: flex;
@@ -116,6 +121,7 @@ textarea {
   border-radius: 0.85rem;
   padding: 1rem;
 }
+
 .card.lg { min-height: 300px; }
 
 .btn {
@@ -130,6 +136,7 @@ textarea {
   border-radius: 0.55rem;
   cursor: pointer;
 }
+
 .btn.secondary { background: #4d8fa9; }
 .btn.danger { background: var(--danger); }
 
@@ -228,3 +235,34 @@ textarea {
   .table th,
   .table td { padding: 0.6rem; }
 }
+
+/* Pagination styles (simple, matching project look) */
+.pagination {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.pagination li { display: inline-block; }
+.pagination a,
+.pagination span {
+  display: inline-block;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.45rem;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid transparent;
+}
+.pagination a:hover {
+  background: #eef4f8;
+  border-color: var(--border);
+}
+.pagination li.active span {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+.pagination li.disabled span { color: var(--muted); opacity: 0.7; }
+

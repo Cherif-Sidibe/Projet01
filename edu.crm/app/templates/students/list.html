@@ -5,7 +5,7 @@
 <section class="page-title">
   <div>
     <h2>Étudiants</h2>
-    <small>{{ students|length }} étudiant(s)</small>
+    <small>{{ total if total is defined else (students|length) }} étudiant(s)</small>
   </div>
 </section>
 
@@ -49,4 +49,32 @@
     {% endfor %}
   </tbody>
 </table>
+
+{# pagination controls #}
+{% if pages is defined and pages > 1 %}
+<nav style="display:flex;justify-content:center;margin-top:1rem;">
+  <ul class="pagination">
+    {% if page > 1 %}
+      <li><a href="?page={{ page-1 }}&per_page={{ per_page }}">&laquo; Précédent</a></li>
+    {% else %}
+      <li class="disabled"><span>&laquo; Précédent</span></li>
+    {% endif %}
+
+    {# show simple page numbers #}
+    {% for p in range(1, pages+1) %}
+      {% if p == page %}
+        <li class="active"><span>{{ p }}</span></li>
+      {% else %}
+        <li><a href="?page={{ p }}&per_page={{ per_page }}">{{ p }}</a></li>
+      {% endif %}
+    {% endfor %}
+
+    {% if page < pages %}
+      <li><a href="?page={{ page+1 }}&per_page={{ per_page }}">Suivant &raquo;</a></li>
+    {% else %}
+      <li class="disabled"><span>Suivant &raquo;</span></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}
 {% endblock %}

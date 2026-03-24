@@ -1,14 +1,36 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash
-from app.services.student_service import list_students, add_student, delete_student
+from app.services.student_service import list_students, list_students_paginated, add_student, delete_student
 
 students_bp = Blueprint('students', __name__, url_prefix='/students')
 
 @students_bp.route('/')
 def index():
-    return render_template('students/list.html',
-                           students=list_students(),
-                           active_page='students',
-                           page_title='Étudiants')
+    try:
+        page = int(request.args.get('page', 1))
+    except (TypeError, ValueError):
+        page = 1
+    try:
+        per_page = int(request.args.get('per_page', 3))
+    except (TypeError, ValueError):
+        per_page = 3
+
+    students_page, total = list_students_paginated(page=page, per_page=per_page)
+
+    # compute total pages
+    pages = 1
+    if per_page > 0:
+        pages = (total + per_page - 1) // per_page
+
+    return render_template(
+        'students/list.html',
+        students=students_page,
+        total=total,
+        page=page,
+        per_page=per_page,
+        pages=pages,
+        active_page='students',
+        page_title='Étudiants',
+    )
 
 @students_bp.route('/add', methods=['GET', 'POST'])
 def add():
