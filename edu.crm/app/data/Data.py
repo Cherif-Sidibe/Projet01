@@ -10,7 +10,8 @@ class Data:
         {"id": 2, "name": "Amadou Diallo", "email": "amadou@edu.com","mdp": "1234"},
         {"id": 3, "name": "Moussa Camara", "email": "moussa@edu.com","mdp": "1234"},
         {"id": 4, "name": "Nour", "email": "nour@edu.com","mdp": "1234"},
-        {"id": 5, "name": "Youssouf Keita", "email": "youssouf@edu.com","mdp": "1234"}
+        {"id": 5, "name": "Youssouf Keita", "email": "youssouf@edu.com","mdp": "1234"},
+        {"id": 6, "name": "Aminata Diallo", "email": "aminata@edu.com","mdp": "1234"}
 
     ]
 
@@ -26,11 +27,8 @@ class Data:
     ]
 
     courses = [
-        {"id": 1, "title": "Algorithmique", "teacher_id": 2, "student_ids": [1, 2]},
-        {"id": 2, "title": "Analyse", "teacher_id": 1, "student_ids": [2, 3]},
-        {"id": 3, "title": "Réseaux", "teacher_id": 2, "student_ids": [1, 3]},
-    ]
+            ]
 
     next_student_id = 4
     next_teacher_id = 4
-    next_course_id = 4
+    next_course_id = 0

@@ -1,9 +1,11 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash
+from app.auth.route import login_required
 from app.services.teacher_service import list_teachers, list_teachers_paginated, add_teacher, delete_teacher
 
 teachers_bp = Blueprint('teachers', __name__, url_prefix='/teachers')
 
 @teachers_bp.route('/')
+@login_required
 def index():
     try:
         page = int(request.args.get('page', 1))
@@ -31,6 +33,7 @@ def index():
                            page_title='Enseignants')
 
 @teachers_bp.route('/add', methods=['POST'])
+@login_required
 def add():
     name = request.form.get('name')
     email = request.form.get('email')
@@ -41,6 +44,7 @@ def add():
     return redirect(url_for('teachers.index'))
 
 @teachers_bp.route('/delete/<int:teacher_id>', methods=['POST'])
+@login_required
 def delete(teacher_id):
     delete_teacher(teacher_id)
     flash("Enseignant supprimé.", "info")

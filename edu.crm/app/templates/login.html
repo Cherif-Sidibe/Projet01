@@ -15,9 +15,18 @@
       <h1>Edu.CRM</h1>
       <p class="subtitle">Connectez-vous pour continuer</p>
 
-      {% if error %}
-        <p style="color:var(--danger);margin-bottom:0.5rem;">{{ error }}</p>
-      {% endif %}
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}" style="margin-bottom:0.75rem;text-align:left;">
+              <span class="alert-icon">
+                {% if category == 'success' %}✓{% elif category == 'danger' %}✕{% elif category == 'warning' %}⚠{% else %}ℹ{% endif %}
+              </span>
+              <span>{{ message }}</span>
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
 
       <form method="POST" action="{{ url_for('auth.login') }}">
         <label for="username">Identifiant</label>

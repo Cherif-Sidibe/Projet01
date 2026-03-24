@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, session
+from flask import Blueprint, render_template
 from app.auth.route import login_required
 from app.services.student_service import list_students
 from app.services.teacher_service import list_teachers

@@ -1,12 +1,12 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash
+from app.auth.route import login_required
 from app.services import course_service, teacher_service, student_service
-
 from app.services.course_service import list_courses_paginated
-from app.services.teacher_service import list_teachers_paginated
 
 courses_bp = Blueprint('courses', __name__, url_prefix='/courses')
 
 @courses_bp.route('/')
+@login_required
 def list_courses():
     try:
         page = int(request.args.get('page', 1))
@@ -42,6 +42,7 @@ def list_courses():
                            page_title='Cours')
 
 @courses_bp.route('/create', methods=['GET', 'POST'])
+@login_required
 def create_course():
     if request.method == 'POST':
         title = request.form.get('title')
@@ -56,6 +57,7 @@ def create_course():
     return redirect(url_for('courses.list_courses'))
 
 @courses_bp.route('/delete/<int:course_id>', methods=['POST'])
+@login_required
 def delete_course(course_id):
     course = course_service.get_course_by_id(course_id)
     if not course:
@@ -66,6 +68,7 @@ def delete_course(course_id):
     return redirect(url_for('courses.list_courses'))
 
 @courses_bp.route('/<int:course_id>/assign-student', methods=['GET', 'POST'])
+@login_required
 def assign_student(course_id):
     course = course_service.get_course_by_id(course_id)
     if not course:
@@ -97,6 +100,7 @@ def assign_student(course_id):
                            page_title='Gestion du cours')
 
 @courses_bp.route('/<int:course_id>/remove-student/<int:student_id>', methods=['POST'])
+@login_required
 def remove_student(course_id, student_id):
     student = student_service.get_student_by_id(student_id)
     if course_service.remove_student_from_course(course_id, student_id):
