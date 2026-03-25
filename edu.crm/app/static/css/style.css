@@ -1,4 +1,3 @@
-/* Global styles */
 :root {
   --bg: #f4f7fb;
   --text: #2b3a4a;
@@ -35,7 +34,6 @@ textarea {
   font: inherit;
 }
 
-/* Shared header/footer */
 .header,
 .footer {
   background: #fff;
@@ -64,7 +62,6 @@ textarea {
   font-size: 0.9rem;
 }
 
-/* Layout for dashboard pages */
 .app {
   display: flex;
   min-height: calc(100vh - 53px);
@@ -351,7 +348,6 @@ textarea {
   color: var(--muted);
   opacity: 0.7;
 }
-/* Flash alerts */
 .flash-container {
   display: flex;
   flex-direction: column;
@@ -394,7 +390,6 @@ textarea {
   border-color: #4d8fa9;
 }
 
-/* Responsive */
 @media (max-width: 1120px) {
   .sidebar {
     width: 220px;
