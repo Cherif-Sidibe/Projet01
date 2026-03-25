@@ -4,7 +4,6 @@ def list_students(page=None, per_page=None):
         return Data.students
 
     total = len(Data.students)
-    # clamp page
     if page < 1:
         page = 1
     start = (page - 1) * per_page
